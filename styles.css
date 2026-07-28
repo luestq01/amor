@@ -1,0 +1,124 @@
+html {
+    background-color: pink;
+
+}
+
+ body{
+    margin:0;
+    background:#111;
+    overflow:hidden;
+}
+
+#heart{
+    position:fixed;
+    top:50%;
+    left:50%;
+    width:50vmin;
+    height:50vmin;
+    background:red;
+    transform:translate(-50%,-50%) rotate(-45deg);
+    z-index:999;
+    pointer-events: none;
+    
+}
+
+#heart::before,
+#heart::after{  
+    content:"";
+    position:absolute;
+    width:50vmin;
+    height:50vmin;
+    background:red;
+    border-radius:50%;
+}
+
+
+#heart::before{
+    top:-25vmin;
+    left:0;
+}
+
+#heart::after{
+    left:25vmin;
+    top:0;
+    overflow:hidden;
+}
+
+
+#btnComecar{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    z-index:9999;
+    padding:none;
+    font-size:2.5rem;
+    background:transparent;
+    color:black;
+    border: none;
+    text-shadow: #000000 0px 0px 10px;
+    
+    
+}
+#texto{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:50%;
+    text-align:center;
+    font-size:2rem;
+    color:rgb(255, 255, 255);
+    white-space:pre-line;
+    text-shadow:
+        0 0 5px #000000,
+        0 0 10px #000000,
+        0 0 20px #000000,
+        0 0 40px #000000;
+    border: none;
+    
+
+    opacity:0;
+    transition:opacity .8s;
+    z-index:10000; 
+}
+
+.coracao-decoracao{
+    position:absolute;
+    color:#ff8fb1;
+    font-size:2em;
+    animation:flutuar 3s ease-in-out infinite;
+    pointer-events:none;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes flutuar{
+    0%,100%{
+        transform:translateY(0) scale(1);
+    }
+    50%{
+        transform:translateY(-1em) scale(1.2);
+    }
+}
+
+
+
+.coracao-pequeno{
+    position:absolute;
+    color:#ff6b9d;
+    font-size:2em;
+    animation:subir 2s linear infinite;
+}
+
+@keyframes subir{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-1em);
+        opacity:0;
+    }
+}
+
